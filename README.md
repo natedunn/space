@@ -75,6 +75,22 @@ To build this application for production:
 pnpm run build
 ```
 
+## Hosting
+
+`www.nate.space` is a Cloudflare Worker (`wrangler.jsonc`) in the "Nate" account. The `nate.space` zone is on Cloudflare, and a redirect rule sends the apex to `www`.
+
+A push to `main` runs Workers Builds, which calls `scripts/cloudflare-deploy.sh` (`pnpm release`):
+
+1. `npx convex deploy` pushes the backend to prod Convex (`dapper-squirrel-564`) and builds the frontend against it.
+2. `wrangler deploy` uploads the Worker.
+
+Build variables:
+
+- `CONVEX_DEPLOY_KEY` (secret) is a prod deploy key limited to `deployment:deploy`.
+- `PNPM_VERSION` is set to `10.28.2` to match the lockfile.
+
+Convex refuses that key outside `main`, so other branches don't deploy.
+
 ## Testing
 
 This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
