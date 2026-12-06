@@ -17,6 +17,7 @@
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.4.1",
+		"@convex-dev/auth": "2.0.0",
 		"@convex-dev/react-query": "^0.1.0",
 		"@tailwindcss/vite": "^4.3.0",
 		"@tanstack/react-devtools": "latest",
@@ -28,8 +29,7 @@
 		"@tanstack/router-plugin": "^1.167.35",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
-		"convex": "^1.38.0",
-		"convex-zen": "^1.20.0",
+		"convex": "^1.49.0",
 		"lucide-react": "^1.14.0",
 		"react": "^19.2.6",
 		"react-dom": "^19.2.6",
@@ -53,12 +53,12 @@
 		"vitest": "^4.1.5"
 	},
 	"pnpm": {
-		"overrides": {
-			"convex-zen": "1.13.5"
-		},
 		"onlyBuiltDependencies": [
 			"esbuild",
 			"lightningcss"
-		]
+		],
+		"patchedDependencies": {
+			"@convex-dev/auth@2.0.0": "patches/@convex-dev__auth@2.0.0.patch"
+		}
 	}
 }

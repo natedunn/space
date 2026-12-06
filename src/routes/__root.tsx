@@ -7,25 +7,16 @@ import {
 	createRootRouteWithContext,
 	useRouteContext,
 } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { ConvexProvider } from "convex/react";
-import { ConvexZenAuthProvider } from "convex-zen/react";
+import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import type { ReactNode } from "react";
-import { authClient } from "../lib/auth-client";
+import { api } from "../../convex/_generated/api";
 import { ThemeProvider } from "../lib/theme";
 import type { RouterContext } from "../router";
 import appCss from "../styles.css?url";
 
 const THEME_SCRIPT = `(function(){var t=localStorage.getItem("theme");var d=document.documentElement;if(t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){d.classList.add("dark")}})()`;
-
-const getSessionServerFn = createServerFn({ method: "GET" }).handler(
-	async () => {
-		const { getSession } = await import("../lib/auth-server");
-		return getSession();
-	},
-);
 
 function RootRouteErrorComponent({ error }: ErrorComponentProps) {
 	console.error("Root route error", error);
@@ -63,21 +54,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 	preloadStaleTime: 0,
 	notFoundComponent: () => <div>Not found</div>,
 	errorComponent: RootRouteErrorComponent,
-	beforeLoad: async () => {
-		try {
-			const session = await getSessionServerFn();
-			return {
-				isAuthenticated: session !== null,
-				session,
-			};
-		} catch (error) {
-			console.error("Failed to load session in root beforeLoad", error);
-			return {
-				isAuthenticated: false,
-				session: null,
-			};
-		}
-	},
 	component: RootComponent,
 });
 
@@ -87,14 +63,16 @@ function RootComponent() {
 	return (
 		<RootDocument>
 			<ThemeProvider>
-				<ConvexZenAuthProvider
-					client={authClient}
-					initialSession={context.session}
+				<ConvexAuthProvider
+					client={context.convex}
+					api={{
+						refreshSession: api.auth.refreshSession,
+						signOut: api.auth.signOut,
+						isAuthenticated: api.auth.isAuthenticated,
+					}}
 				>
-					<ConvexProvider client={context.convex}>
-						<Outlet />
-					</ConvexProvider>
-				</ConvexZenAuthProvider>
+					<Outlet />
+				</ConvexAuthProvider>
 			</ThemeProvider>
 		</RootDocument>
 	);

@@ -11,3 +11,7 @@ Convex agent skills for common tasks can be installed by running
 `npx convex ai-files install`.
 
 <!-- convex-ai-end -->
+
+Project notes for agents (auth, gateway, deployments, conventions) live in
+Rama Docs under **Agents → nate.space**: read "Read me first" there before
+starting work. Tasks are tracked in the **nate.space** list in Rama Tasks.

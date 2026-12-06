@@ -3,7 +3,6 @@ import { QueryClient } from '@tanstack/react-query'
 import { createRouter } from '@tanstack/react-router'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import { ConvexReactClient } from 'convex/react'
-import { authClient } from './lib/auth-client'
 import { routeTree } from './routeTree.gen'
 
 function isAuthError(error: unknown) {
@@ -12,7 +11,6 @@ function isAuthError(error: unknown) {
 
 function createRouterContext() {
   const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string)
-  authClient.connectConvexAuth(convex)
 
   const convexQueryClient = new ConvexQueryClient(convex)
 

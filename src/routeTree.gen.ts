@@ -9,35 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VerifyRouteImport } from './routes/verify'
-import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SigninRouteImport } from './routes/signin'
-import { Route as ResetRouteImport } from './routes/reset'
 import { Route as CmsRouteRouteImport } from './routes/cms/route'
 import { Route as DefaultRouteRouteImport } from './routes/_default/route'
 import { Route as CmsIndexRouteImport } from './routes/cms/index'
 import { Route as DefaultIndexRouteImport } from './routes/_default/index'
 import { Route as CmsBookIndexRouteImport } from './routes/cms/book/index'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
-const VerifyRoute = VerifyRouteImport.update({
-  id: '/verify',
-  path: '/verify',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
   path: '/signin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetRoute = ResetRouteImport.update({
-  id: '/reset',
-  path: '/reset',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CmsRouteRoute = CmsRouteRouteImport.update({
@@ -64,120 +45,57 @@ const CmsBookIndexRoute = CmsBookIndexRouteImport.update({
   path: '/book/',
   getParentRoute: () => CmsRouteRoute,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof DefaultIndexRoute
   '/cms': typeof CmsRouteRouteWithChildren
-  '/reset': typeof ResetRoute
   '/signin': typeof SigninRoute
-  '/signup': typeof SignupRoute
-  '/verify': typeof VerifyRoute
   '/cms/': typeof CmsIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/cms/book/': typeof CmsBookIndexRoute
 }
 export interface FileRoutesByTo {
-  '/reset': typeof ResetRoute
   '/signin': typeof SigninRoute
-  '/signup': typeof SignupRoute
-  '/verify': typeof VerifyRoute
   '/': typeof DefaultIndexRoute
   '/cms': typeof CmsIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/cms/book': typeof CmsBookIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_default': typeof DefaultRouteRouteWithChildren
   '/cms': typeof CmsRouteRouteWithChildren
-  '/reset': typeof ResetRoute
   '/signin': typeof SigninRoute
-  '/signup': typeof SignupRoute
-  '/verify': typeof VerifyRoute
   '/_default/': typeof DefaultIndexRoute
   '/cms/': typeof CmsIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/cms/book/': typeof CmsBookIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/cms'
-    | '/reset'
-    | '/signin'
-    | '/signup'
-    | '/verify'
-    | '/cms/'
-    | '/api/auth/$'
-    | '/cms/book/'
+  fullPaths: '/' | '/cms' | '/signin' | '/cms/' | '/cms/book/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/reset'
-    | '/signin'
-    | '/signup'
-    | '/verify'
-    | '/'
-    | '/cms'
-    | '/api/auth/$'
-    | '/cms/book'
+  to: '/signin' | '/' | '/cms' | '/cms/book'
   id:
     | '__root__'
     | '/_default'
     | '/cms'
-    | '/reset'
     | '/signin'
-    | '/signup'
-    | '/verify'
     | '/_default/'
     | '/cms/'
-    | '/api/auth/$'
     | '/cms/book/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   DefaultRouteRoute: typeof DefaultRouteRouteWithChildren
   CmsRouteRoute: typeof CmsRouteRouteWithChildren
-  ResetRoute: typeof ResetRoute
   SigninRoute: typeof SigninRoute
-  SignupRoute: typeof SignupRoute
-  VerifyRoute: typeof VerifyRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/verify': {
-      id: '/verify'
-      path: '/verify'
-      fullPath: '/verify'
-      preLoaderRoute: typeof VerifyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/signin': {
       id: '/signin'
       path: '/signin'
       fullPath: '/signin'
       preLoaderRoute: typeof SigninRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset': {
-      id: '/reset'
-      path: '/reset'
-      fullPath: '/reset'
-      preLoaderRoute: typeof ResetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cms': {
@@ -215,13 +133,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CmsBookIndexRouteImport
       parentRoute: typeof CmsRouteRoute
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -254,11 +165,7 @@ const CmsRouteRouteWithChildren = CmsRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   DefaultRouteRoute: DefaultRouteRouteWithChildren,
   CmsRouteRoute: CmsRouteRouteWithChildren,
-  ResetRoute: ResetRoute,
   SigninRoute: SigninRoute,
-  SignupRoute: SignupRoute,
-  VerifyRoute: VerifyRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
