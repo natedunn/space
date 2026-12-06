@@ -1,5 +1,6 @@
-import { mutationGeneric, queryGeneric } from 'convex/server'
 import { v } from 'convex/values'
+import { internalMutation, mutation, query } from './_generated/server'
+import { requireOwner } from './lib/owner'
 
 const locationValidator = v.union(
   v.literal('header'),
@@ -11,7 +12,7 @@ function sortByOrder<T extends { order: number }>(items: T[]) {
   return items.sort((a, b) => a.order - b.order)
 }
 
-export const getSiteShell = queryGeneric({
+export const getSiteShell = query({
   args: {},
   handler: async (ctx) => {
     const [settings] = await ctx.db
@@ -40,7 +41,7 @@ export const getSiteShell = queryGeneric({
   },
 })
 
-export const upsertSiteSettings = mutationGeneric({
+export const upsertSiteSettings = mutation({
   args: {
     siteTitle: v.string(),
     siteDescription: v.string(),
@@ -50,6 +51,8 @@ export const upsertSiteSettings = mutationGeneric({
     availableForWork: v.boolean(),
   },
   handler: async (ctx, args) => {
+    await requireOwner(ctx)
+
     const now = Date.now()
     const [existing] = await ctx.db
       .query('siteSettings')
@@ -69,7 +72,7 @@ export const upsertSiteSettings = mutationGeneric({
   },
 })
 
-export const replaceNavigation = mutationGeneric({
+export const replaceNavigation = mutation({
   args: {
     location: locationValidator,
     items: v.array(
@@ -82,6 +85,8 @@ export const replaceNavigation = mutationGeneric({
     ),
   },
   handler: async (ctx, args) => {
+    await requireOwner(ctx)
+
     const existing = await ctx.db
       .query('navigationItems')
       .withIndex('by_location', (q) => q.eq('location', args.location))
@@ -103,7 +108,8 @@ export const replaceNavigation = mutationGeneric({
   },
 })
 
-export const bootstrapSite = mutationGeneric({
+// Internal: seed it with `npx convex run site:bootstrapSite`.
+export const bootstrapSite = internalMutation({
   args: {},
   handler: async (ctx) => {
     const now = Date.now()

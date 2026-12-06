@@ -21,6 +21,12 @@ const navigationLocation = v.union(
 )
 
 export default defineSchema({
+  users: defineTable({
+    email: v.string(),
+    name: v.optional(v.string()),
+    avatarUrl: v.optional(v.string()),
+  }),
+
   siteSettings: defineTable({
     siteTitle: v.string(),
     siteDescription: v.string(),

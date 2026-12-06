@@ -28,6 +28,45 @@ That starts the app at `https://nate-space.localhost` by default. Portless also 
 PORTLESS_TLD=test pnpm run dev
 ```
 
+# Authentication
+
+The CMS uses [Convex Auth](https://github.com/get-convex/convex-auth) v2 (`2.0.0`, pinned and patched) with GitHub as the only sign-in method, and only the owner can sign in: `convex/lib/owner.ts` rejects any GitHub account without the owner's verified email. Every Convex function that writes data, or reads unpublished documents, checks for the owner on the server.
+
+## Gateway
+
+A GitHub OAuth app has one callback URL, so each tier gets one OAuth app and one gateway Worker (`workers/gateway`) that forwards GitHub's callback to whichever Convex deployment started the sign-in. The deployment signs its address into OAuth `state`; the gateway checks that signature and `ALLOWED_TARGETS`, then redirects. It holds no GitHub credentials.
+
+| Tier | Serves | Gateway | OAuth app callback URL |
+|---|---|---|---|
+| Dev | every dev deployment and worktree | `nate-space-gateway-dev.hello-fc8.workers.dev` | `https://nate-space-gateway-dev.hello-fc8.workers.dev/oauth/github/callback` |
+| Prod | `dapper-squirrel-564` | `nate-space-gateway.hello-fc8.workers.dev` | `https://nate-space-gateway.hello-fc8.workers.dev/oauth/github/callback` |
+
+The patch, `convex/authGateway.ts` and the Worker can go once Convex Auth supports a configurable callback. When upgrading the package, check the patch still applies (`pnpm install` fails if it doesn't).
+
+## Deployment settings
+
+Set these on each Convex deployment:
+
+| Variable | Value |
+|---|---|
+| `AUTH_GITHUB_CLIENT_ID`, `AUTH_GITHUB_CLIENT_SECRET` | The tier's OAuth app |
+| `AUTH_GITHUB_CALLBACK_URL` | The tier's callback URL above |
+| `AUTH_GATEWAY_SECRET` | The tier's routing secret, the same value as the gateway's `ROUTING_SECRET` |
+| `SITE_URL` | Origins sign-in may return to, comma-separated and exact, such as `https://nate-space.localhost:1355,http://localhost:3000` |
+
+A linked worktree gets its own Portless subdomain, so add that origin to `SITE_URL` or use `pnpm run dev:localhost` there.
+
+To deploy a gateway, from `workers/gateway`:
+
+```bash
+pnpm install
+pnpm test && pnpm check
+pnpm wrangler secret put ROUTING_SECRET -c wrangler.jsonc --env dev
+pnpm deploy:dev
+```
+
+Use `--env prod` and `pnpm deploy:prod` for the prod tier. Generate each tier's secret once with `openssl rand -base64 32`.
+
 # Building For Production
 
 To build this application for production:
@@ -35,6 +74,22 @@ To build this application for production:
 ```bash
 pnpm run build
 ```
+
+## Hosting
+
+`www.nate.space` is a Cloudflare Worker (`wrangler.jsonc`) in the "Nate" account. The `nate.space` zone is on Cloudflare, and a redirect rule sends the apex to `www`.
+
+A push to `main` runs Workers Builds, which calls `scripts/cloudflare-deploy.sh` (`pnpm release`):
+
+1. `npx convex deploy` pushes the backend to prod Convex (`dapper-squirrel-564`) and builds the frontend against it.
+2. `wrangler deploy` uploads the Worker.
+
+Build variables:
+
+- `CONVEX_DEPLOY_KEY` (secret) is a prod deploy key limited to `deployment:deploy`.
+- `PNPM_VERSION` is set to `10.28.2` to match the lockfile.
+
+Convex refuses that key outside `main`, so other branches don't deploy.
 
 ## Testing
 

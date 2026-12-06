@@ -8,12 +8,12 @@
  * @module
  */
 
+import type * as auth from "../auth.js";
+import type * as authGateway from "../authGateway.js";
 import type * as documents from "../documents.js";
+import type * as lib_owner from "../lib/owner.js";
 import type * as site from "../site.js";
-import type * as zen__generated_auth from "../zen/_generated/auth.js";
-import type * as zen__generated_meta from "../zen/_generated/meta.js";
-import type * as zen_core from "../zen/core.js";
-import type * as zen_plugin_systemAdmin from "../zen/plugin/systemAdmin.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -22,12 +22,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  auth: typeof auth;
+  authGateway: typeof authGateway;
   documents: typeof documents;
+  "lib/owner": typeof lib_owner;
   site: typeof site;
-  "zen/_generated/auth": typeof zen__generated_auth;
-  "zen/_generated/meta": typeof zen__generated_meta;
-  "zen/core": typeof zen_core;
-  "zen/plugin/systemAdmin": typeof zen_plugin_systemAdmin;
+  users: typeof users;
 }>;
 
 /**
@@ -57,5 +57,6 @@ export declare const internal: FilterApi<
 >;
 
 export declare const components: {
-  zenComponent: import("../zen/component/_generated/component.js").ComponentApi<"zenComponent">;
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authGithub: import("@convex-dev/auth/components/github/_generated/component.js").ComponentApi<"authGithub">;
 };

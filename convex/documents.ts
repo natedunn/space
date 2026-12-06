@@ -1,5 +1,6 @@
-import { mutationGeneric, queryGeneric } from 'convex/server'
 import { v } from 'convex/values'
+import { mutation, query } from './_generated/server'
+import { isOwner, requireOwner } from './lib/owner'
 
 const kindValidator = v.union(
   v.literal('page'),
@@ -14,7 +15,7 @@ const statusValidator = v.union(
   v.literal('archived'),
 )
 
-export const listDocuments = queryGeneric({
+export const listDocuments = query({
   args: {
     kind: v.optional(kindValidator),
     status: v.optional(statusValidator),
@@ -23,11 +24,18 @@ export const listDocuments = queryGeneric({
   handler: async (ctx, args) => {
     const limit = Math.min(args.limit ?? 50, 100)
 
-    if (args.kind && args.status) {
+    // Only the owner sees drafts and archived documents.
+    const owner = await isOwner(ctx)
+    if (!owner && args.status && args.status !== 'published') {
+      return []
+    }
+    const status = owner ? args.status : 'published'
+
+    if (args.kind && status) {
       return await ctx.db
         .query('documents')
-        .withIndex('by_kind_status', (q: any) =>
-          q.eq('kind', args.kind).eq('status', args.status!),
+        .withIndex('by_kind_status', (q) =>
+          q.eq('kind', args.kind!).eq('status', status),
         )
         .order('desc')
         .take(limit)
@@ -41,10 +49,10 @@ export const listDocuments = queryGeneric({
         .take(limit)
     }
 
-    if (args.status) {
+    if (status) {
       return await ctx.db
         .query('documents')
-        .withIndex('by_status', (q) => q.eq('status', args.status!))
+        .withIndex('by_status', (q) => q.eq('status', status))
         .order('desc')
         .take(limit)
     }
@@ -53,19 +61,25 @@ export const listDocuments = queryGeneric({
   },
 })
 
-export const getDocumentBySlug = queryGeneric({
+export const getDocumentBySlug = query({
   args: {
     slug: v.string(),
   },
   handler: async (ctx, args) => {
-    return await ctx.db
+    const document = await ctx.db
       .query('documents')
       .withIndex('by_slug', (q) => q.eq('slug', args.slug))
       .unique()
+
+    if (document?.status !== 'published' && !(await isOwner(ctx))) {
+      return null
+    }
+
+    return document
   },
 })
 
-export const upsertDocument = mutationGeneric({
+export const upsertDocument = mutation({
   args: {
     slug: v.string(),
     kind: kindValidator,
@@ -78,6 +92,8 @@ export const upsertDocument = mutationGeneric({
     publishedAt: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
+    await requireOwner(ctx)
+
     const now = Date.now()
     const existing = await ctx.db
       .query('documents')
@@ -100,11 +116,13 @@ export const upsertDocument = mutationGeneric({
   },
 })
 
-export const removeDocument = mutationGeneric({
+export const removeDocument = mutation({
   args: {
     slug: v.string(),
   },
   handler: async (ctx, args) => {
+    await requireOwner(ctx)
+
     const existing = await ctx.db
       .query('documents')
       .withIndex('by_slug', (q) => q.eq('slug', args.slug))

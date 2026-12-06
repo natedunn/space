@@ -1,17 +1,12 @@
-import { Link, useRouter } from '@tanstack/react-router'
-import { useSession } from 'convex-zen/react'
-import { authClient } from '../lib/auth-client'
+import { useAuthActions } from '@convex-dev/auth/react'
+import { Link } from '@tanstack/react-router'
+import { useConvexAuth } from 'convex/react'
 import { ThemeToggle } from './ThemeToggle'
 import { Button } from './ui/button'
 
 export default function Header() {
-  const router = useRouter()
-  const { isAuthenticated } = useSession()
-
-  async function handleSignOut() {
-    await authClient.signOut()
-    await router.invalidate()
-  }
+  const { isLoading, isAuthenticated } = useConvexAuth()
+  const { signOut } = useAuthActions()
 
   return (
     <header className="px-4">
@@ -41,18 +36,13 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           {isAuthenticated ? (
-            <Button variant="ghost" size="sm" onClick={() => void handleSignOut()}>
+            <Button variant="ghost" size="sm" onClick={() => void signOut()}>
               Sign out
             </Button>
-          ) : (
-            <>
-              <Button variant="ghost" size="sm" render={<Link to="/signin" />}>
-                Sign in
-              </Button>
-              <Button variant="secondary" size="sm" render={<Link to="/signup" />}>
-                Sign up
-              </Button>
-            </>
+          ) : isLoading ? null : (
+            <Button variant="ghost" size="sm" render={<Link to="/signin" />}>
+              Sign in
+            </Button>
           )}
         </div>
       </nav>
