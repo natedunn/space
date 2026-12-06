@@ -13,7 +13,8 @@
 		"convex:dev": "pnpm exec convex dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"test": "vitest run"
+		"test": "vitest run",
+		"release": "sh scripts/cloudflare-deploy.sh"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.4.1",
@@ -37,6 +38,7 @@
 		"tailwindcss": "^4.3.0"
 	},
 	"devDependencies": {
+		"@cloudflare/vite-plugin": "^1.72.1",
 		"@tailwindcss/typography": "^0.5.19",
 		"@tanstack/devtools-vite": "latest",
 		"@testing-library/dom": "^10.4.1",
@@ -50,12 +52,14 @@
 		"portless": "^0.13.0",
 		"typescript": "^6.0.3",
 		"vite": "^8.0.11",
-		"vitest": "^4.1.5"
+		"vitest": "^4.1.5",
+		"wrangler": "^4.171.0"
 	},
 	"pnpm": {
 		"onlyBuiltDependencies": [
 			"esbuild",
-			"lightningcss"
+			"lightningcss",
+			"workerd"
 		],
 		"patchedDependencies": {
 			"@convex-dev/auth@2.0.0": "patches/@convex-dev__auth@2.0.0.patch"

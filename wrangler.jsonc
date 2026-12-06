@@ -1,0 +1,14 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "nate-space",
+	"account_id": "fc87b44f5832b25053fec2efb19fc208",
+	"compatibility_date": "2025-09-02",
+	"compatibility_flags": ["nodejs_compat"],
+	"main": "@tanstack/react-start/server-entry",
+	"workers_dev": false,
+	"preview_urls": false,
+	// The apex redirects to www with a zone redirect rule, not this Worker.
+	"routes": [{ "pattern": "www.nate.space", "zone_name": "nate.space", "custom_domain": true }],
+	// The Convex URLs are baked in at build (VITE_CONVEX_URL, VITE_CONVEX_SITE_URL).
+	"observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
+}
