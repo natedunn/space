@@ -45,7 +45,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 			{
 				name: "description",
 				content:
-					"Personal site foundation with Tailwind v4, TanStack Start, and Convex-ready CMS scaffolding.",
+					"Nate Dunn is a product engineer making things on the internet.",
 			},
 		],
 		links: [{ rel: "stylesheet", href: appCss }],

@@ -3,8 +3,9 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "nate-space-gateway",
-	// The "Nate" account. nate.space isn't a Cloudflare zone, so these Workers use
-	// their workers.dev URLs instead of a custom domain.
+	// The "Nate" account. These Workers predate moving nate.space to Cloudflare
+	// DNS and keep their workers.dev URLs: they're the GitHub OAuth apps'
+	// registered callbacks, so a custom domain would gain nothing.
 	"account_id": "fc87b44f5832b25053fec2efb19fc208",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-10-01",

@@ -4,7 +4,11 @@ import { BentoGrid } from "../../components/BentoGrid";
 import { Tilde, TildeWatermark } from "../../components/PixelNate";
 import { ProjectsCarousel } from "../../components/ProjectsCarousel";
 
-export const Route = createFileRoute("/_default/")({ component: HomePage });
+// The first design, tabled for now: kept at /old, out of search.
+export const Route = createFileRoute("/_default/old")({
+	head: () => ({ meta: [{ name: "robots", content: "noindex" }] }),
+	component: HomePage,
+});
 
 const HERO_WORD_DELAYS = [0, 45, 90, 135, 190, 235, 280];
 

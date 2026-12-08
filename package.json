@@ -6,20 +6,20 @@
 		"#/*": "./src/*"
 	},
 	"scripts": {
-		"dev": "pnpm run dev:portless",
-		"dev:localhost": "concurrently -k -n web,convex -c blue,green \"pnpm run dev:web\" \"pnpm run convex:dev\"",
-		"dev:portless": "concurrently -k -n web,convex -c blue,green \"portless run --name nate-space pnpm run dev:web\" \"pnpm run convex:dev\"",
+		"dev": "sh scripts/dev.sh",
 		"dev:web": "vite dev --host",
-		"convex:dev": "pnpm exec convex dev",
 		"build": "vite build",
 		"preview": "vite preview",
 		"test": "vitest run",
-		"release": "sh scripts/cloudflare-deploy.sh"
+		"release": "sh scripts/cloudflare-deploy.sh",
+		"release:preview": "sh scripts/preview-build.sh && wrangler preview --name \"$(sh scripts/preview-name.sh)\""
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.4.1",
 		"@convex-dev/auth": "2.0.0",
 		"@convex-dev/react-query": "^0.1.0",
+		"@shikijs/langs": "4.6.1",
+		"@shikijs/themes": "4.6.1",
 		"@tailwindcss/vite": "^4.3.0",
 		"@tanstack/react-devtools": "latest",
 		"@tanstack/react-query": "^5.100.9",
@@ -34,6 +34,7 @@
 		"lucide-react": "^1.14.0",
 		"react": "^19.2.6",
 		"react-dom": "^19.2.6",
+		"shiki": "^4.6.1",
 		"tailwind-merge": "^3.5.0",
 		"tailwindcss": "^4.3.0"
 	},
@@ -47,7 +48,6 @@
 		"@types/react": "^19.2.14",
 		"@types/react-dom": "^19.2.3",
 		"@vitejs/plugin-react": "^6.0.1",
-		"concurrently": "^9.2.1",
 		"jsdom": "^29.1.1",
 		"portless": "^0.13.0",
 		"typescript": "^6.0.3",

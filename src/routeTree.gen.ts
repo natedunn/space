@@ -11,10 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as CmsRouteRouteImport } from './routes/cms/route'
+import { Route as SiteRouteRouteImport } from './routes/_site/route'
 import { Route as DefaultRouteRouteImport } from './routes/_default/route'
 import { Route as CmsIndexRouteImport } from './routes/cms/index'
-import { Route as DefaultIndexRouteImport } from './routes/_default/index'
+import { Route as SiteIndexRouteImport } from './routes/_site/index'
+import { Route as DefaultOldRouteImport } from './routes/_default/old'
 import { Route as CmsBookIndexRouteImport } from './routes/cms/book/index'
+import { Route as SiteLogIndexRouteImport } from './routes/_site/log/index'
+import { Route as SiteLogEntryRouteImport } from './routes/_site/log/$entry'
 
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
@@ -26,6 +30,10 @@ const CmsRouteRoute = CmsRouteRouteImport.update({
   path: '/cms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiteRouteRoute = SiteRouteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DefaultRouteRoute = DefaultRouteRouteImport.update({
   id: '/_default',
   getParentRoute: () => rootRouteImport,
@@ -35,9 +43,14 @@ const CmsIndexRoute = CmsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => CmsRouteRoute,
 } as any)
-const DefaultIndexRoute = DefaultIndexRouteImport.update({
+const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const DefaultOldRoute = DefaultOldRouteImport.update({
+  id: '/old',
+  path: '/old',
   getParentRoute: () => DefaultRouteRoute,
 } as any)
 const CmsBookIndexRoute = CmsBookIndexRouteImport.update({
@@ -45,46 +58,79 @@ const CmsBookIndexRoute = CmsBookIndexRouteImport.update({
   path: '/book/',
   getParentRoute: () => CmsRouteRoute,
 } as any)
+const SiteLogIndexRoute = SiteLogIndexRouteImport.update({
+  id: '/log/',
+  path: '/log/',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteLogEntryRoute = SiteLogEntryRouteImport.update({
+  id: '/log/$entry',
+  path: '/log/$entry',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof DefaultIndexRoute
+  '/': typeof SiteIndexRoute
   '/cms': typeof CmsRouteRouteWithChildren
   '/signin': typeof SigninRoute
+  '/old': typeof DefaultOldRoute
   '/cms/': typeof CmsIndexRoute
+  '/log/$entry': typeof SiteLogEntryRoute
+  '/log/': typeof SiteLogIndexRoute
   '/cms/book/': typeof CmsBookIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof SiteIndexRoute
   '/signin': typeof SigninRoute
-  '/': typeof DefaultIndexRoute
+  '/old': typeof DefaultOldRoute
   '/cms': typeof CmsIndexRoute
+  '/log/$entry': typeof SiteLogEntryRoute
+  '/log': typeof SiteLogIndexRoute
   '/cms/book': typeof CmsBookIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_default': typeof DefaultRouteRouteWithChildren
+  '/_site': typeof SiteRouteRouteWithChildren
   '/cms': typeof CmsRouteRouteWithChildren
   '/signin': typeof SigninRoute
-  '/_default/': typeof DefaultIndexRoute
+  '/_default/old': typeof DefaultOldRoute
+  '/_site/': typeof SiteIndexRoute
   '/cms/': typeof CmsIndexRoute
+  '/_site/log/$entry': typeof SiteLogEntryRoute
+  '/_site/log/': typeof SiteLogIndexRoute
   '/cms/book/': typeof CmsBookIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cms' | '/signin' | '/cms/' | '/cms/book/'
+  fullPaths:
+    | '/'
+    | '/cms'
+    | '/signin'
+    | '/old'
+    | '/cms/'
+    | '/log/$entry'
+    | '/log/'
+    | '/cms/book/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/signin' | '/' | '/cms' | '/cms/book'
+  to: '/' | '/signin' | '/old' | '/cms' | '/log/$entry' | '/log' | '/cms/book'
   id:
     | '__root__'
     | '/_default'
+    | '/_site'
     | '/cms'
     | '/signin'
-    | '/_default/'
+    | '/_default/old'
+    | '/_site/'
     | '/cms/'
+    | '/_site/log/$entry'
+    | '/_site/log/'
     | '/cms/book/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   DefaultRouteRoute: typeof DefaultRouteRouteWithChildren
+  SiteRouteRoute: typeof SiteRouteRouteWithChildren
   CmsRouteRoute: typeof CmsRouteRouteWithChildren
   SigninRoute: typeof SigninRoute
 }
@@ -105,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CmsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_default': {
       id: '/_default'
       path: ''
@@ -119,11 +172,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CmsIndexRouteImport
       parentRoute: typeof CmsRouteRoute
     }
-    '/_default/': {
-      id: '/_default/'
+    '/_site/': {
+      id: '/_site/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof DefaultIndexRouteImport
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_default/old': {
+      id: '/_default/old'
+      path: '/old'
+      fullPath: '/old'
+      preLoaderRoute: typeof DefaultOldRouteImport
       parentRoute: typeof DefaultRouteRoute
     }
     '/cms/book/': {
@@ -133,19 +193,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CmsBookIndexRouteImport
       parentRoute: typeof CmsRouteRoute
     }
+    '/_site/log/': {
+      id: '/_site/log/'
+      path: '/log'
+      fullPath: '/log/'
+      preLoaderRoute: typeof SiteLogIndexRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/log/$entry': {
+      id: '/_site/log/$entry'
+      path: '/log/$entry'
+      fullPath: '/log/$entry'
+      preLoaderRoute: typeof SiteLogEntryRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
   }
 }
 
 interface DefaultRouteRouteChildren {
-  DefaultIndexRoute: typeof DefaultIndexRoute
+  DefaultOldRoute: typeof DefaultOldRoute
 }
 
 const DefaultRouteRouteChildren: DefaultRouteRouteChildren = {
-  DefaultIndexRoute: DefaultIndexRoute,
+  DefaultOldRoute: DefaultOldRoute,
 }
 
 const DefaultRouteRouteWithChildren = DefaultRouteRoute._addFileChildren(
   DefaultRouteRouteChildren,
+)
+
+interface SiteRouteRouteChildren {
+  SiteIndexRoute: typeof SiteIndexRoute
+  SiteLogEntryRoute: typeof SiteLogEntryRoute
+  SiteLogIndexRoute: typeof SiteLogIndexRoute
+}
+
+const SiteRouteRouteChildren: SiteRouteRouteChildren = {
+  SiteIndexRoute: SiteIndexRoute,
+  SiteLogEntryRoute: SiteLogEntryRoute,
+  SiteLogIndexRoute: SiteLogIndexRoute,
+}
+
+const SiteRouteRouteWithChildren = SiteRouteRoute._addFileChildren(
+  SiteRouteRouteChildren,
 )
 
 interface CmsRouteRouteChildren {
@@ -164,6 +254,7 @@ const CmsRouteRouteWithChildren = CmsRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   DefaultRouteRoute: DefaultRouteRouteWithChildren,
+  SiteRouteRoute: SiteRouteRouteWithChildren,
   CmsRouteRoute: CmsRouteRouteWithChildren,
   SigninRoute: SigninRoute,
 }

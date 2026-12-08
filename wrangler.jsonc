@@ -7,8 +7,22 @@
 	"main": "@tanstack/react-start/server-entry",
 	"workers_dev": false,
 	"preview_urls": false,
-	// The apex redirects to www with a zone redirect rule, not this Worker.
-	"routes": [{ "pattern": "www.nate.space", "zone_name": "nate.space", "custom_domain": true }],
+	"routes": [
+		// The apex redirects to www with a zone redirect rule, not this Worker.
+		{ "pattern": "www.nate.space", "zone_name": "nate.space", "custom_domain": true },
+		// Branch previews at <branch>.preview.nate.space; serves no production
+		// traffic. Cloudflare provisions the *.preview DNS and certificate.
+		{
+			"pattern": "preview.nate.space",
+			"zone_name": "nate.space",
+			"custom_domain": true,
+			"previews_enabled": true,
+			"enabled": false
+		}
+	],
+	// Everything the app needs is baked in at build (VITE_*), so previews need
+	// no vars of their own.
+	"previews": {},
 	// The Convex URLs are baked in at build (VITE_CONVEX_URL, VITE_CONVEX_SITE_URL).
 	"observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } }
 }

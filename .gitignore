@@ -15,3 +15,6 @@ todos.json
 .claude
 .vscode
 .cta.json
+
+# Local Convex backends (scripts/dev.sh)
+.convex

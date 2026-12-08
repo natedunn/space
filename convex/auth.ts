@@ -7,9 +7,9 @@ const auth = setupConvexAuth({ component: components.auth })
 
 export const { signOut, refreshSession, isAuthenticated } = auth
 
-// Exact origins sign-in may return to (comma-separated SITE_URL), set per
-// deployment.
-const allowedRedirectOrigins = (process.env.SITE_URL ?? 'http://localhost:3000')
+// Exact origins sign-in may return to (comma-separated SITE_URL): each worktree
+// (scripts/dev-seed.sh) and preview (scripts/preview-build.sh) sets its own.
+const allowedRedirectOrigins = (process.env.SITE_URL ?? 'https://nate-space.localhost:1355')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean)
