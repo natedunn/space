@@ -32,6 +32,14 @@ url="https://$name.localhost:$PORTLESS_PORT"
 
 [ -d node_modules ] || pnpm install --frozen-lockfile
 
+# Worker secrets for local dev (RAMA_API_KEY) live in .dev.vars, which git
+# ignores. A new worktree takes the main checkout's.
+if [ ! -f .dev.vars ] && [ "$root" != "$main" ] && [ -f "$main/.dev.vars" ]; then
+	cp "$main/.dev.vars" .dev.vars
+	chmod 600 .dev.vars
+	echo "dev: copied .dev.vars from the main checkout"
+fi
+
 # Give .env.local its final values up front. Convex would otherwise write them
 # once its backend is up, which restarts Vite, and the Cloudflare plugin can
 # crash on that restart.

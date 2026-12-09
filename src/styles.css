@@ -259,6 +259,13 @@ a:hover {
 	font-style: normal;
 	font-display: swap;
 }
+@font-face {
+	font-family: "Ioskeley Mono";
+	src: url("./assets/fonts/ioskeley-mono-bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
 :root {
 	--font-code: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -269,29 +276,39 @@ a:hover {
 body:has(.site) {
 	--site-bg: #fff;
 	--site-text: #111;
+	--site-strong: #000;
 	--site-muted: #6b6b6b;
 	--site-rule: #e2e2e2;
 	--site-code-bg: #f4f4f4;
 	--site-link: #0645ad;
 	--site-link-visited: #0645ad;
+	--site-faint: #9a9a9a;
+	--site-code-ink: #b4541f;
 	background: var(--site-bg);
 	color: var(--site-text);
 }
 .dark body:has(.site) {
 	--site-bg: #000;
 	--site-text: #e4e4e4;
+	/* Titles and the header line: full white, a step above body text. */
+	--site-strong: #fff;
 	--site-muted: #8f8f8f;
 	--site-rule: #262626;
 	--site-code-bg: #111;
 	--site-link: #6ea8fe;
 	--site-link-visited: #6ea8fe;
+	--site-faint: #5e5e5e;
+	--site-code-ink: #f08a4b;
 }
 .site {
-	max-width: 40rem;
+	/* The text column is 40rem; posts add a media rail to its right. */
+	max-width: 72rem;
+	margin-inline: auto;
 	padding: 3rem 1.25rem 4rem;
-	font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-	font-size: 1rem;
-	line-height: 1.6;
+	/* Everything in the code font: the site reads like a commit log. */
+	font-family: var(--font-code);
+	font-size: 0.9rem;
+	line-height: 1.65;
 }
 @media (min-width: 768px) {
 	.site {
@@ -314,32 +331,99 @@ body:has(.site) {
 }
 .site hr {
 	border: 0;
-	border-top: 1px solid var(--site-rule);
-	margin: 2.5rem 0;
+	border-top: 1px dashed var(--site-rule);
+	margin: 2.25rem 0;
 }
 .site .meta {
 	color: var(--site-muted);
-	font-size: 0.875rem;
+	font-size: 0.8125rem;
+}
+/* The homepage header: the pixel tilde as a mark beside who I am. */
+/* The homepage header: the pixel tilde as a mark beside a one-line intro.
+   It spans the page; the lines are short, so it needs no measure. */
+.site > header.intro {
+	max-width: none;
+}
+.site .intro {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: center;
+}
+.site .intro-mark {
+	width: 5.75rem;
+}
+.site .intro p {
+	margin: 0;
+}
+.site .intro-sub {
+	color: var(--site-muted);
+}
+/* Numbered pages under the updates. The ends grey out on the first and
+   last page; the current page is plain text. */
+.site .pager {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.9rem;
+	color: var(--site-faint);
+}
+.site .pager [aria-current="page"] {
+	color: var(--site-strong);
+}
+.site .intro .intro-links {
+	margin-top: 0.75rem;
+}
+@media (max-width: 480px) {
+	.site .intro {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+	}
+	.site .intro-mark {
+		width: 4rem;
+	}
 }
 .site .hero {
-	font-size: 1.5rem;
-	font-weight: 700;
-	line-height: 1.3;
-	margin: 0 0 1rem;
-}
-.site .tilde-n {
-	position: relative;
-	display: inline-block;
-}
-.site .tilde {
-	position: absolute;
-	top: -0.15em;
-	left: 0.08em;
-	width: 0.55em;
-	opacity: 0.5;
+	font-size: 1.05em;
+	font-weight: 400;
+	line-height: 1.5;
+	margin: 0;
+	color: var(--site-strong);
 }
 .site .entry-meta {
-	margin: 0 0 0.15rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1em;
+	align-items: baseline;
+	margin: 0 0 0.3rem;
+	color: var(--site-muted);
+	font-size: 0.8125rem;
+}
+/* The project, after a square in its Rama option color. */
+.site .entry-project {
+	color: var(--site-text);
+}
+.site .entry-project::before {
+	content: "";
+	display: inline-block;
+	width: 0.55em;
+	height: 0.55em;
+	margin-right: 0.5em;
+	background: var(--project, var(--site-muted));
+	vertical-align: 0.05em;
+}
+.site [data-color="gray"] { --project: #8a8f98; }
+.site [data-color="brown"] { --project: #a0714f; }
+.site [data-color="orange"] { --project: #e8803a; }
+.site [data-color="yellow"] { --project: #d9a521; }
+.site [data-color="green"] { --project: #3fa45b; }
+.site [data-color="blue"] { --project: #3b82f6; }
+.site [data-color="purple"] { --project: #9b6bdf; }
+.site [data-color="pink"] { --project: #e05fa0; }
+.site [data-color="red"] { --project: #e5484d; }
+.site .entry-tags {
+	color: var(--site-faint);
+	font-size: 0.8125rem;
+	margin: 0;
 }
 .site .entry-meta a {
 	color: inherit;
@@ -349,15 +433,357 @@ body:has(.site) {
 	text-decoration: underline;
 }
 .site .entry-title {
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.4;
+	font-size: 1.05em;
+	font-weight: 700;
+	line-height: 1.5;
 	margin: 0 0 0.75rem;
+	color: var(--site-strong);
 }
-.site .cover {
+.site .entry-title::before {
+	content: "› ";
+	color: var(--site-faint);
+}
+.site > :not(.entry-wrap, article, hr) {
+	max-width: 40rem;
+}
+
+/* An update: text, then its images and videos. From 900px the media moves
+   into a rail beside the text and stays in view while the text scrolls. A
+   post without media is just the text column. */
+.site .entry-media {
+	display: grid;
+	gap: 1.5rem;
+	margin-top: 1.5rem;
+}
+@media (min-width: 900px) {
+	.site .entry {
+		display: grid;
+		grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+		gap: 3rem;
+		align-items: start;
+	}
+	.site .entry-media {
+		position: sticky;
+		top: 1.5rem;
+		margin-top: 0;
+	}
+}
+.site .media {
+	margin: 0;
+}
+/* The box takes the media's own size, capped by --media-max-h, so its
+   rounded corners sit on the picture. Phone-shaped media gets a phone's
+   screen corners: a radius of 14% of its width. */
+.site .media-box {
+	position: relative;
+	width: fit-content;
+	max-width: 100%;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--site-code-bg);
+}
+.site .media-box[data-shape="phone"] {
+	border-radius: 14% / calc(14% * var(--ar));
+}
+/* Browsers don't reliably clip a playing video (it gets its own GPU layer)
+   to its parent's rounded corners; the corners flicker or go square. So the
+   video, its wrapper and images carry the same radius themselves. They're
+   the same size as the box, so the percentages match. */
+.site .media-box .video,
+.site .media-box .media-zoom,
+.site .media-box img,
+.site .media-box video {
+	border-radius: inherit;
+}
+.site .media-box {
+	isolation: isolate;
+}
+.site .media-box img,
+.site .media-box video {
 	display: block;
 	max-width: 100%;
-	margin: 1rem 0 1.5rem;
+	max-height: var(--media-max-h, min(80vh, 34rem));
+	width: auto;
+	height: auto;
+}
+/* Images open in a lightbox (Media.tsx). */
+.site .media-zoom {
+	display: block;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+}
+.site .lightbox {
+	max-width: none;
+	max-height: none;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 1.5rem;
+	border: 0;
+	background: transparent;
+	display: none;
+	place-items: center;
+	align-content: center;
+	gap: 0.6rem;
+	cursor: zoom-out;
+}
+.site .lightbox[open] {
+	display: grid;
+}
+.site .lightbox::backdrop {
+	background: color-mix(in srgb, var(--site-bg) 92%, transparent);
+	backdrop-filter: blur(6px);
+}
+.site .lightbox img {
+	display: block;
+	max-width: 100%;
+	max-height: calc(100dvh - 6rem);
+	width: auto;
+	height: auto;
+	border-radius: 12px;
+}
+.site .lightbox img[data-shape="phone"] {
+	border-radius: 14% / calc(14% * var(--ar));
+}
+.site .lightbox-caption {
+	margin: 0;
+	color: var(--site-muted);
+	font-size: 0.875rem;
+	text-align: center;
+}
+.site .lightbox-close {
+	position: fixed;
+	top: 1rem;
+	right: 1rem;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--site-muted);
+	font: inherit;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+.site .lightbox-close:hover {
+	color: var(--site-text);
+}
+html:has(.lightbox[open]) {
+	overflow: hidden;
+}
+::view-transition-group(lightbox) {
+	animation-duration: 0.3s;
+	animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Until a video knows its size (it's far from view and has no source yet,
+   or it's still loading), it holds a phone recording's space, the usual
+   case. Otherwise it would sit at the browser's 300×150, the page would
+   jump, and every video after it would seem near and load too. */
+.site .video:not([data-sized]) video {
+	height: var(--media-max-h, min(80vh, 34rem));
+	aspect-ratio: 9 / 19.5;
+}
+.site .media figcaption {
+	margin-top: 0.4em;
+	color: var(--site-muted);
+	font-size: 0.875rem;
+}
+/* In a carousel the frame is as tall as its tallest item, so paging doesn't
+   move the rest of the rail; shorter items are centered in it. */
+.site .media-carousel .media-frame {
+	container-type: size;
+	width: 100%;
+	aspect-ratio: var(--stage-ar, 1.6);
+	max-height: min(80vh, 34rem);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	--media-max-h: 100cqh;
+}
+.site .media-carousel .media-box {
+	max-height: 100%;
+}
+
+/* Video: plays muted on a loop while on screen (Media.tsx). The controls
+   sit inside the picture, clear of a phone's rounded corners. */
+.site .video {
+	position: relative;
+}
+.site .video video {
+	cursor: pointer;
+}
+.site .video-controls {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.6rem 0.7rem;
+	color: #fff;
+	font-size: 0.75rem;
+	font-variant-numeric: tabular-nums;
+	transition: opacity 0.2s;
+}
+.site .media-box[data-shape="phone"] .video-controls {
+	padding: 0 12% 7%;
+}
+/* The controls stay hidden until the pointer is over the video or it has
+   been paused (Media.tsx sets data-controls). On a phone, a tap pauses it,
+   which brings them up. */
+.site .video:not([data-controls]) .video-controls {
+	opacity: 0;
+}
+.site .video:hover .video-controls,
+.site .video:focus-within .video-controls {
+	opacity: 1;
+}
+.site .video-button {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2rem;
+	height: 2rem;
+	border: 0;
+	border-radius: 999px;
+	background: rgb(0 0 0 / 0.55);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	color: #fff;
+	cursor: pointer;
+}
+.site .video-button:hover {
+	background: rgb(0 0 0 / 0.75);
+}
+.site .video-button:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 1px;
+}
+.site .video-time {
+	flex: none;
+	padding: 0.1rem 0.4rem;
+	border-radius: 999px;
+	background: rgb(0 0 0 / 0.55);
+}
+.site .video-seek {
+	flex: 1;
+	min-width: 2rem;
+	height: 1.5rem;
+	margin: 0;
+	background: transparent;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.site .video-seek::-webkit-slider-runnable-track {
+	height: 4px;
+	border-radius: 2px;
+	background: linear-gradient(
+		to right,
+		#fff calc(var(--p) * 100%),
+		rgb(255 255 255 / 0.4) 0
+	);
+}
+.site .video-seek::-moz-range-track {
+	height: 4px;
+	border-radius: 2px;
+	background: linear-gradient(
+		to right,
+		#fff calc(var(--p) * 100%),
+		rgb(255 255 255 / 0.4) 0
+	);
+}
+.site .video-seek::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 12px;
+	height: 12px;
+	margin-top: -4px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+.site .video-seek::-moz-range-thumb {
+	width: 12px;
+	height: 12px;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+}
+.site .media-carousel:focus-visible {
+	outline: 2px solid var(--site-link);
+	outline-offset: 4px;
+}
+.site .media-controls {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.5rem;
+	color: var(--site-muted);
+	font-size: 0.875rem;
+}
+.site .media-controls span {
+	margin-right: auto;
+	font-variant-numeric: tabular-nums;
+}
+.site .media-controls button {
+	width: 2.5rem;
+	height: 2.25rem;
+	border: 1px solid var(--site-rule);
+	background: var(--site-bg);
+	color: var(--site-text);
+	font: inherit;
+	cursor: pointer;
+}
+.site .media-controls button:hover {
+	border-color: var(--site-muted);
+}
+.site .media-thumbs {
+	display: flex;
+	gap: 0.4rem;
+	margin-top: 0.5rem;
+	overflow-x: auto;
+	padding-bottom: 2px;
+}
+.site .media-thumbs button {
+	position: relative;
+	overflow: hidden;
+	border-radius: 6px;
+	flex: 0 0 4rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 2px solid transparent;
+	background: var(--site-code-bg);
+	cursor: pointer;
+	opacity: 0.6;
+}
+.site .media-thumbs button:hover,
+.site .media-thumbs button[aria-current="true"] {
+	opacity: 1;
+}
+.site .media-thumbs button[aria-current="true"] {
+	border-color: var(--site-text);
+}
+.site .media-thumbs img,
+.site .media-thumbs video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+}
+.site .media-play {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: rgb(0 0 0 / 0.35);
+	color: #fff;
+	font-size: 0.75rem;
 }
 
 /* Update bodies: HTML from Rama's Docs API */
@@ -374,11 +800,22 @@ body:has(.site) {
 	margin: 0 0 1em;
 	padding-left: 1.5em;
 }
+/* Bullets are "- ", like a commit message. */
 .post-body ul {
-	list-style: disc;
+	list-style: none;
+}
+.post-body ul > li::before {
+	content: "- ";
+	margin-left: -1.5em;
+	display: inline-block;
+	width: 1.5em;
+	color: var(--site-faint);
 }
 .post-body ol {
 	list-style: decimal;
+}
+.post-body li {
+	margin: 0 0 0.25em;
 }
 .post-body li > ul,
 .post-body li > ol {
@@ -402,11 +839,11 @@ body:has(.site) {
 }
 .post-body code {
 	font-family: var(--font-code);
-	font-size: 0.875em;
+	font-size: 1em;
 }
+/* Everything is already monospace, so inline code is marked by color. */
 .post-body :not(pre) > code {
-	background: var(--site-code-bg);
-	padding: 0.1em 0.3em;
+	color: var(--site-code-ink);
 }
 .post-body pre {
 	margin: 0 0 1em;

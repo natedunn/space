@@ -2,13 +2,17 @@
 
 ## Ioskeley Mono
 
-`ioskeley-mono-regular.woff2` is [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono)
-v2.2.0 Regular, licensed under the SIL Open Font License 1.1 (`IoskeleyMono-LICENSE.txt`).
-It's used for code in devlog updates (`--font-code` in `src/styles.css`).
+`ioskeley-mono-regular.woff2` and `ioskeley-mono-bold.woff2` are
+[Ioskeley Mono](https://github.com/ahatem/IoskeleyMono) v2.2.0 Regular and Bold,
+licensed under the SIL Open Font License 1.1 (`IoskeleyMono-LICENSE.txt`).
+They're the site's font (`--font-code` in `src/styles.css`); Bold is for
+update titles and bold text in updates.
 
-It's a subset of `WOFF2/IoskeleyMono-Regular.woff2` from the release's
-`IoskeleyMono-Web.zip`: 17 KB instead of 96 KB. To rebuild it (or add a
-character), with fonttools and brotli installed (`pip install fonttools brotli`):
+Each is a subset of `WOFF2/IoskeleyMono-Regular.woff2` or `-Bold.woff2` from
+the release's `IoskeleyMono-Web.zip`: 17 KB instead of 96 KB. To rebuild one
+(or add a character), with fonttools and brotli installed
+(`pip install fonttools brotli`), run this on Regular, then on Bold with the
+output named `ioskeley-mono-bold.woff2`:
 
 ```sh
 pyftsubset IoskeleyMono-Regular.woff2 \

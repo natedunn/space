@@ -4,6 +4,8 @@ dist
 dist-ssr
 *.local
 .env
+# Worker secrets for local dev (RAMA_API_KEY)
+.dev.vars
 .nitro
 .tanstack
 .wrangler
