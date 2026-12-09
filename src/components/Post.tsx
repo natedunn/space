@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { DevlogPost } from "../lib/devlog";
+import { EXTERNAL, isExternal } from "../lib/links";
 import { MediaCarousel, MediaFigure } from "./Media";
 
 /** One devlog update, in full, styled like a commit: an ISO date and the
@@ -51,7 +52,9 @@ export function Post({
 				)}
 				{post.link && (
 					<p>
-						<a href={post.link}>{linkLabel(post.link)}</a>
+						<a href={post.link} {...(isExternal(post.link) ? EXTERNAL : {})}>
+							{linkLabel(post.link)}
+						</a>
 					</p>
 				)}
 				{post.tags.length > 0 && (

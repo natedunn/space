@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { Tilde } from "../../components/PixelNate";
 import { Post } from "../../components/Post";
 import { getDevlog } from "../../lib/devlog";
+import { EXTERNAL } from "../../lib/links";
 
 const SOCIALS = [
 	{ label: "GitHub", href: "https://github.com/natedunn" },
@@ -46,7 +47,7 @@ function HomePage() {
 						{SOCIALS.map((s, i) => (
 							<span key={s.href}>
 								{i > 0 && " · "}
-								<a href={s.href} rel="me">
+								<a href={s.href} {...EXTERNAL} rel="me noopener noreferrer">
 									{s.label}
 								</a>
 							</span>
