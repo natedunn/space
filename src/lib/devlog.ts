@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { externalizeLinks } from "./links";
 import { type MediaItem, splitMedia } from "./media";
 
 // The devlog lives in Rama, in the "Updates" database, read through Rama's
@@ -195,11 +196,13 @@ export const getDevlogPost = createServerFn({ method: "GET" })
 		return { ...entry, ...(await body(item)) };
 	});
 
-/** An update's body: its HTML with code blocks highlighted, and its images
- *  and videos split out. Shiki is loaded only here, on the server, so it
+/** An update's body: its HTML with code blocks highlighted, external links
+ *  opening in a new tab, and its images and videos split out. Shiki is loaded only here, on the server, so it
  *  never reaches the browser bundle. */
 async function body(item: ApiEntry) {
-	const { html, media } = splitMedia(item.html ?? "");
+	const split = splitMedia(item.html ?? "");
+	const html = externalizeLinks(split.html);
+	const media = split.media;
 	if (!html.includes("<pre>")) return { html, media };
 	const { highlightHtml } = await import("./highlight.server");
 	return {

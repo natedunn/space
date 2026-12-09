@@ -326,6 +326,20 @@ body:has(.site) {
 .site a:hover {
 	text-decoration-thickness: 2px;
 }
+/* Links that open in a new tab end in an arrow up and out (Lucide's
+   arrow-up-right). It's a mask, so it takes the link's color; inline-block
+   keeps the underline off it. */
+.site a[target="_blank"]::after {
+	content: "";
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	margin-left: 0.15em;
+	vertical-align: -0.05em;
+	background-color: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+}
 .site p {
 	margin: 0 0 1em;
 }
