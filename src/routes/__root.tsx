@@ -48,7 +48,16 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 					"Nate Dunn is a product engineer making things on the internet.",
 			},
 		],
-		links: [{ rel: "stylesheet", href: appCss }],
+		links: [
+			{ rel: "stylesheet", href: appCss },
+			// The pixel tilde. The SVG turns white in dark mode; browsers that
+			// can't use it get a white tilde on a black tile, which reads on
+			// either.
+			{ rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+			{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+			{ rel: "manifest", href: "/manifest.json" },
+		],
 	}),
 	staleTime: 0,
 	preloadStaleTime: 0,
